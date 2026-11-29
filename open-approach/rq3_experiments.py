@@ -98,4 +98,20 @@ for s in splits:
 t2 = summarize(runs2)
 print("\n== Experiment 2: feature groups (0.7 RF + 0.3 Ridge) =="); print(t2.round(2).to_string())
 t2.round(3).to_csv("rq3_feature_groups.csv"); plot(t2, "RQ3 - feature groups (0.7 RF + 0.3 Ridge)", "rq3_feature_groups.png")
+
+# ---- Paired comparison of the close calls: same 5 splits, so split-to-split difficulty cancels out ----
+def paired(ra, rb):
+    d = np.array([T.metrics(y, ra[s])["RMSE"] - T.metrics(y, rb[s])["RMSE"] for s in SEEDS])
+    return {"mean RMSE difference (first - second)": d.mean(), "std of difference": d.std(),
+            "first setting better in (of 5 splits)": int((d < 0).sum())}
+sub = "0.7 RF + 0.3 Ridge (submitted)"; allf = "all features (submitted)"
+pc = pd.DataFrame({
+    "0.7 blend vs RF only": paired(runs1[sub], runs1["RF only"]),
+    "0.7 blend vs 0.5 blend": paired(runs1[sub], runs1["0.5 RF + 0.5 Ridge"]),
+    "all features vs AST only": paired(runs2[allf], runs2["AST only"]),
+    "all features vs text + AST": paired(runs2[allf], runs2["text + AST"]),
+}).T
+print("\n== Paired comparisons on the same 5 splits (negative = first setting has lower RMSE) =="); print(pc.round(3).to_string())
+pc.round(3).to_csv("rq3_paired_comparisons.csv")
+
 print("\nConstant-prediction baseline RMSE for reference: %.2f" % T.metrics(y, np.full(len(y), y.mean()))["RMSE"])
