@@ -1,0 +1,6 @@
+,RMSE (shared folds),MAE (shared),Pearson (shared),under (shared),over (shared),RMSE mean (5 splits),RMSE std (5 splits)
+Ridge only,16.897,13.218,0.619,99.0,75.0,17.7,0.31
+0.3 RF + 0.7 Ridge,16.449,12.769,0.647,98.0,76.0,17.03,0.233
+0.5 RF + 0.5 Ridge,16.289,12.608,0.656,96.0,78.0,16.732,0.192
+0.7 RF + 0.3 Ridge (submitted),16.263,12.641,0.656,101.0,73.0,16.565,0.153
+RF only,16.471,12.836,0.641,98.0,76.0,16.633,0.136

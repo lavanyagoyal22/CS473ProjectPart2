@@ -1,0 +1,6 @@
+,RMSE (shared folds),MAE (shared),Pearson (shared),under (shared),over (shared),RMSE mean (5 splits),RMSE std (5 splits)
+text only,17.149,13.38,0.606,99.0,75.0,17.327,0.237
+AST only,16.369,12.875,0.652,99.0,75.0,16.665,0.175
+clause changes only,18.618,14.646,0.519,104.0,70.0,18.863,0.123
+text + AST,16.513,12.79,0.641,98.0,76.0,16.665,0.165
+all features (submitted),16.263,12.641,0.656,101.0,73.0,16.565,0.153
