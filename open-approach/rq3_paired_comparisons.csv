@@ -1,0 +1,5 @@
+,mean RMSE difference (first - second),std of difference,first setting better in (of 5 splits)
+0.7 blend vs RF only,-0.068,0.093,3.0
+0.7 blend vs 0.5 blend,-0.167,0.067,5.0
+all features vs AST only,-0.101,0.099,4.0
+all features vs text + AST,-0.1,0.107,3.0

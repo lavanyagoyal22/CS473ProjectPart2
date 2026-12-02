@@ -1,0 +1,6 @@
+,mean RMSE difference (first - second),std of difference,first setting better in (of 10 splits)
+edit + embeddings vs edit features only,-0.51,0.064,10.0
+edit + embeddings vs AST + embeddings,-0.079,0.117,6.0
+edit + embeddings vs AST only,-0.548,0.12,10.0
+0.7 blend vs RF only,-0.213,0.097,10.0
+0.7 blend vs 0.5 blend,-0.072,0.071,9.0
