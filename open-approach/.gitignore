@@ -27,3 +27,4 @@ local_assets/
 credentials.py
 genai_wrapper.py
 llm_scores_*.csv
+emb_train_*.npz
