@@ -1,0 +1,61 @@
+NOTE: embedding encoders not found -> embedding lines show n/a (run create_environment.py --download-encoders)
+
+==============================================================================
+Pair 85   (HW3 Q1)
+==============================================================================
+q (student):
+  SELECT language FROM agent NATURAL JOIN languagerel NATURAL JOIN language
+  WHERE city = 'Paris' AND language IS NOT NULL;
+r (repaired):
+  SELECT DISTINCT language FROM agent NATURAL JOIN languagerel NATURAL JOIN
+  language WHERE city = 'Paris' AND language IS NOT NULL;
+------------------------------------------------------------------------------
+AST edits needed to turn q into r: 1 shown (of 1 total nodes changed)
+    + insert  DISTINCT
+Edit features: insert 1, remove 0, update 0, move 0 | token edit distance (normalized) 0.05 | length ratio q/r 0.95
+Embedding similarity cos(q, r): minilm n/a | jina_code n/a
+Prediction: edit features only  75.3   |   final model  75.3   |   manual grade 70
+
+==============================================================================
+Pair 6   (HW1 Q2)
+==============================================================================
+q (student):
+  Select count(order_id) as sunday_afternoon_orders from `order` where
+  order_dow = 0 or (order_hour_of_day>=12 or order_hour_of_day<=18);
+r (repaired):
+  Select count(order_id) as sunday_afternoon_orders from `order` where
+  order_dow = 0 and (order_hour_of_day>=12 and order_hour_of_day<=18);
+------------------------------------------------------------------------------
+AST edits needed to turn q into r: 7 shown (of 7 total nodes changed)
+    - remove  order_dow = 0 OR (order_hour_of_day >= 12 O...
+    - remove  order_hour_of_day >= 12 OR order_hour_of_da...
+    + insert  order_dow = 0 AND (order_hour_of_day >= 12 ...
+    + insert  order_hour_of_day >= 12 AND order_hour_of_d...
+    > move    order_dow = 0
+    > move    order_hour_of_day >= 12
+Edit features: insert 2, remove 2, update 0, move 3 | token edit distance (normalized) 0.08 | length ratio q/r 1.00
+Embedding similarity cos(q, r): minilm n/a | jina_code n/a
+Prediction: edit features only  73.7   |   final model  73.7   |   manual grade 90
+
+==============================================================================
+Pair 111   (HW3 Q9)
+==============================================================================
+q (student):
+  SELECT COUNT(language.language) AS lan_count FROM agent JOIN languagerel
+  ON agent.agent_id = languagerel.agent_id JOIN language ON
+  languagerel.lang_id = language.lang_id
+r (repaired):
+  SELECT COUNT(language.language) AS lan_count FROM language
+------------------------------------------------------------------------------
+AST edits needed to turn q into r: 16 shown (of 16 total nodes changed)
+    - remove  SELECT COUNT(language.language) AS lan_coun...
+    - remove  FROM agent
+    - remove  JOIN languagerel ON agent.agent_id = langua...
+    - remove  JOIN language ON languagerel.lang_id = lang...
+    - remove  agent
+    - remove  languagerel
+Edit features: insert 2, remove 12, update 0, move 2 | token edit distance (normalized) 0.57 | length ratio q/r 2.33
+Embedding similarity cos(q, r): minilm n/a | jina_code n/a
+Prediction: edit features only  47.0   |   final model  47.0   |   manual grade 0
+(Demo pairs were part of the training data: this shows how the tool works, not its accuracy.)
+
