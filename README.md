@@ -18,6 +18,7 @@ Predicts a partial-credit grade (0-100) from how many token edits separate the s
 | `text_models.py` | yes | Helper imported by `approach2.py` (cleaning, tokenizing, distance, mapping, `explain`) |
 | `weights/approach2.joblib` | yes | Fitted model (a plain dict of numbers, no custom classes) |
 | `train_approach2.py` | no | Local cross-validation, configuration search, and weight export |
+| `demo_approach2.py` | no | Inference-only demo: loads the saved weights (no training) and scores three example pairs |
 
 `approach2.py`, `text_models.py` and `weights/` must sit together in the submission folder. At prediction time the model needs only `numpy` and `joblib`. If `python-Levenshtein` is installed (it is in the course environment) it is used, otherwise a pure-Python fallback gives identical results.
 
@@ -75,6 +76,14 @@ python local_environment/local_test.py --submission-dir <folder with approach2.p
 ```
 
 Training reproduces the committed weights exactly (slope -23.1227, intercept 79.8805). Other outputs of step 1 are `cv_results_approach2.csv` (all 76 configurations), `oof_predictions_approach2.csv`, `approach2_summary.json` and `folds_5fold.csv`. Leave them out of the submission.
+
+**Demo (no training):** run from the folder that holds these files, in the course environment.
+
+```bash
+python demo_approach2.py
+```
+
+It loads `weights/approach2.joblib` and prints, for three query pairs, the token edit, the edit distance, the normalized distance, and the predicted score. Two pairs come from the training data (predicted 75.0 for instructor grade 80, and 63.7 for grade 70). The third is made up: changing `>` to `>=` is a 1-token edit, so it scores about 78 even though the change matters.
 
 To score pairs from Python:
 
