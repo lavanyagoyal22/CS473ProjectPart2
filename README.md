@@ -22,6 +22,18 @@ Predicts a partial-credit grade (0-100) from how many token edits separate the s
 
 `approach2.py`, `text_models.py` and `weights/` must sit together in the submission folder. At prediction time the model needs only `numpy` and `joblib`. If `python-Levenshtein` is installed (it is in the course environment) it is used, otherwise a pure-Python fallback gives identical results.
 
+## Requirements
+
+Python 3.10-3.12 (the course environment uses 3.12). Pinned versions are in `requirements_approach2.txt` and match the course's `local_environment/requirements.txt`.
+
+| Use | Packages |
+|---|---|
+| Run the model and the demo | `numpy==1.26.4`, `joblib==1.5.3` |
+| Faster distance (optional) | `Levenshtein==0.27.1`; without it a pure-Python fallback gives identical results |
+| Retrain / cross-validate | `pandas==2.2.3`, `scikit-learn==1.6.1`, `scipy==1.12.0` |
+
+Easiest setup: use the course environment (`python3 local_environment/create_environment.py`, then activate `.part2-venv`), which already has all of these. Or install just this approach: `pip install -r requirements_approach2.txt`.
+
 ## How it works
 
 For every pair `(q, r)`:
@@ -64,15 +76,16 @@ If you instead let `train_approach2.py` build its own stratified folds (seed 42,
 
 ## Reproduce
 
-Use the course environment (`.part2-venv` from `local_environment/create_environment.py`) and run from the folder that holds these files.
+Use the course environment (`.part2-venv`, see Requirements) and run from the folder that holds these files. The training CSV, the shared fold file (`open-approach/folds.csv`) and `local_environment/local_test.py` are not on this branch: they come from `main`, so adjust the paths below to wherever you have them (for example, a clone of `main` next to this folder).
 
 ```bash
 # 1. Retrain and re-run cross-validation. Writes weights/approach2.joblib and the CV outputs.
-#    --folds-csv reuses the shared fold file and reproduces the 18.48 above.
-python train_approach2.py --csv training_data_Part2.csv --folds-csv open-approach/folds.csv
+#    --folds-csv reuses the shared fold file and reproduces the 18.48 above;
+#    leave it out to use the script's own folds (RMSE 18.60).
+python train_approach2.py --csv <path>/training_data_Part2.csv --folds-csv <path>/open-approach/folds.csv
 
-# 2. Grader-style check of the entrypoint
-python local_environment/local_test.py --submission-dir <folder with approach2.py> --csv <your_csv>
+# 2. Grader-style check of the entrypoint (from the root of a clone of main)
+python local_environment/local_test.py --submission-dir <folder with approach2.py> --csv <path>/training_data_Part2.csv
 ```
 
 Training reproduces the committed weights exactly (slope -23.1227, intercept 79.8805). Other outputs of step 1 are `cv_results_approach2.csv` (all 76 configurations), `oof_predictions_approach2.csv`, `approach2_summary.json` and `folds_5fold.csv`. Leave them out of the submission.
